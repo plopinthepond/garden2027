@@ -4,5 +4,14 @@
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f3f7ea;color:#22392a;font:17px/1.5 system-ui,sans-serif}
 main{text-align:center;padding:24px}h1{font-size:30px;margin:0 0 20px}a{display:block;margin:12px auto;padding:16px 24px;border-radius:18px;background:#fff;color:#22392a;text-decoration:none;font-weight:700;max-width:280px;box-shadow:0 4px 14px rgba(30,60,30,.08)}
 p{color:#566e5c;font-size:14px;margin-top:22px}</style></head>
-<body><main><h1>2027 정원</h1><a href="mine.html">나의 정원</a><a href="iseul.html">이슬의 정원</a>
-<p>내 정원을 연 뒤 공유 → 홈 화면에 추가를 눌러 주세요.</p></main></body></html>
+<body><main><h1>2027 정원</h1><a href="mine.html" id="a-mine">나의 정원</a><a href="iseul.html" id="a-iseul">이슬의 정원</a>
+<p>내 정원을 연 뒤 공유 → 홈 화면에 추가를 눌러 주세요.</p></main>
+<script>
+{
+  const get = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+  for (const [id, key] of [['a-mine', 'goals2027-mine-v1:v2'], ['a-iseul', 'goals2027-b-v1:v2']]) {
+    const s = get(key), a = document.getElementById(id);
+    if (s && s.title) a.textContent = s.title;
+  }
+}
+</script></body></html>
