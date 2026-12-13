@@ -21,8 +21,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR
 h1,h2,.hand{font-family:"Gowun Dodum","Noto Sans KR",sans-serif;font-weight:400}
 button{font:inherit;color:inherit}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--drop);outline-offset:2px}
-.w-sun{--s1:light-dark(#9fd3ff,#1d3a5c);--s2:light-dark(#e9f6ff,#13263a)}.w-cloud{--s1:light-dark(#c9d1db,#2a3038);--s2:light-dark(#eef1f4,#1a1e24)}.w-rain{--s1:light-dark(#97a9bd,#212b37);--s2:light-dark(#d7e0ea,#151b23)}.w-snow{--s1:light-dark(#d9e3f0,#2b3442);--s2:light-dark(#f8fafd,#19202a)}
-.sky{position:relative;overflow:hidden;background:linear-gradient(var(--s1),var(--s2))}
+.t-day{--s1:#6fb9f2;--s3:#b5ddff;--s2:#eef8ff}.t-dawn{--s1:#6f86c9;--s3:#f0b6b0;--s2:#ffe6c2}.t-dusk{--s1:#3d4b8f;--s3:#c96a86;--s2:#ee9265}.t-night{--s1:#060b22;--s3:#122050;--s2:#26346a}
+.sky{position:relative;overflow:hidden;background:linear-gradient(var(--s1),var(--s3),var(--s2))}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -39,27 +39,46 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .tt{display:flex;align-items:center;gap:6px}
 h1{font-size:clamp(32px,8.5vw,46px);line-height:1.08;margin:0}
 .ib{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--mute)}
-.ti{font:inherit;font-family:"Gowun Dodum",sans-serif;font-size:32px;width:100%;padding:4px 10px;border:2px solid var(--drop);border-radius:12px;background:var(--card);color:var(--ink)}
+.ti{color:#22392a!important;background:#fff!important;font:inherit;font-family:"Gowun Dodum",sans-serif;font-size:32px;width:100%;padding:4px 10px;border:2px solid var(--drop);border-radius:12px;background:var(--card);color:var(--ink)}
 .sum{display:flex;align-items:baseline;gap:10px;margin-top:10px;flex-wrap:wrap}
 .sum b{font-size:44px;font-weight:900;line-height:1}
 .sum span{color:var(--mute);font-size:14px}
 .fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.fx i{position:absolute;top:-20px;display:none}
-.w-rain .fx i{display:block;width:2px;height:16px;border-radius:2px;background:rgba(70,105,150,.5);animation:fall .9s linear infinite}
-.w-snow .fx i{display:block;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 3px rgba(0,0,0,.18);animation:snow 6s linear infinite}
-@keyframes fall{to{transform:translate(-14px,560px)}}
-@keyframes snow{50%{transform:translate(12px,280px)}to{transform:translate(-6px,560px)}}
-.sun{position:absolute;right:18px;top:14px;width:56px;height:56px;border-radius:50%;background:#ffd23f;box-shadow:0 0 0 10px rgba(255,210,63,.25),0 0 0 22px rgba(255,210,63,.12);display:none}
-.w-sun .sun{display:block}
-.cl{position:absolute;display:none;fill:light-dark(#fff,#3a434f)}
-.w-cloud .cl,.w-rain .cl,.w-snow .cl{display:block}
-.w-rain .cl{fill:light-dark(#e9edf2,#36404c)}
+.fx i,.fx b{position:absolute;display:block}
+.haze{position:absolute;inset:0;background:rgba(150,160,178,var(--hz,0))}
+.top.t-night,.top.t-dusk{--ink:#f4f6ff;--mute:#e4e8f8;color:var(--ink);text-shadow:0 1px 6px rgba(0,0,0,.28)}
+.sun{position:absolute;width:56px;height:56px;border-radius:50%;background:#ffd23f;box-shadow:0 0 0 10px rgba(255,210,63,.25),0 0 0 22px rgba(255,210,63,.12)}
+.t-dawn .sun,.t-dusk .sun{background:#ff9a4d;box-shadow:0 0 0 12px rgba(255,150,80,.25),0 0 0 26px rgba(255,150,80,.12)}
+.moon{position:absolute;right:26px;top:16px;width:44px;height:44px;border-radius:50%;box-shadow:-12px 8px 0 0 #fff4c9;filter:drop-shadow(0 0 10px rgba(255,244,201,.5))}
+.cl{position:absolute;fill:#fff;opacity:.92}
+.t-night .cl{fill:#3a4670}.t-dusk .cl{fill:#f3c4c0}.t-dawn .cl{fill:#fde3d8}
+.p-rain{top:-20px;width:2px;height:16px;border-radius:2px;background:rgba(70,105,150,.55);animation:fall .9s linear infinite}
+.t-night .p-rain{background:rgba(190,205,240,.5)}
+.p-drizzle{top:-20px;width:1.5px;height:9px;background:rgba(80,110,150,.4);animation:fall 1.6s linear infinite}
+.p-snow,.p-bigsnow{top:-20px;border-radius:50%;background:#fff;box-shadow:0 0 3px rgba(0,0,0,.15);animation:snow 6s linear infinite}
+.p-snow{width:6px;height:6px}.p-bigsnow{width:12px;height:12px;animation-duration:9s;opacity:.95}
+.p-petal{top:-20px;width:11px;height:8px;background:#ffc4d6;border-radius:70% 0 70% 0;animation:drift 8s linear infinite}
+.p-leaf{top:-20px;width:13px;height:13px;border-radius:0 70% 0 70%;animation:drift 7s linear infinite}
+.p-seed{bottom:-20px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle,#fff 25%,rgba(255,255,255,.55) 45%,transparent 70%);animation:float 12s linear infinite}
+.p-fly{width:5px;height:5px;border-radius:50%;background:#fff27a;box-shadow:0 0 8px 3px rgba(255,240,110,.7);animation:wander 7s ease-in-out infinite alternate,blink 2.4s ease-in-out infinite}
+.p-star{width:2px;height:2px;border-radius:50%;background:#fff;animation:twinkle 3s ease-in-out infinite}
+.p-meteor{width:110px;height:2px;background:linear-gradient(90deg,rgba(255,255,255,.95),transparent);transform:rotate(-24deg);opacity:0;animation:shoot 7s linear infinite}
+.rainbow{position:absolute;left:-60px;bottom:-130px;width:330px;height:330px;border-radius:50%;background:radial-gradient(circle,transparent 52%,rgba(255,80,80,.35) 53%,rgba(255,170,60,.35) 56%,rgba(255,235,80,.35) 59%,rgba(90,210,110,.35) 62%,rgba(70,150,255,.35) 65%,rgba(150,90,230,.35) 68%,transparent 70%)}
+.aurora{position:absolute;left:-20%;right:-20%;top:4%;height:55%;background:linear-gradient(100deg,transparent 10%,rgba(80,255,170,.45) 30%,rgba(120,120,255,.35) 55%,rgba(220,110,255,.3) 70%,transparent 90%);filter:blur(16px);border-radius:50%;animation:wave 9s ease-in-out infinite alternate}
+.fog{position:absolute;left:-30%;width:160%;height:46px;border-radius:50%;background:rgba(255,255,255,.55);filter:blur(10px);animation:fogm 16s ease-in-out infinite alternate}
+@keyframes fall{to{transform:translate(-14px,620px)}}
+@keyframes snow{50%{transform:translate(14px,310px)}to{transform:translate(-8px,620px)}}
+@keyframes drift{25%{transform:translate(18px,150px) rotate(120deg)}50%{transform:translate(-10px,300px) rotate(240deg)}to{transform:translate(30px,620px) rotate(400deg)}}
+@keyframes float{to{transform:translate(160px,-420px)}}
+@keyframes wander{33%{transform:translate(22px,-14px)}66%{transform:translate(-12px,-26px)}to{transform:translate(16px,10px)}}
+@keyframes blink{50%{opacity:.15}}
+@keyframes twinkle{50%{opacity:.2}}
+@keyframes shoot{0%,86%{opacity:0;transform:translate(0,0) rotate(-24deg)}88%{opacity:1}100%{opacity:0;transform:translate(-220px,100px) rotate(-24deg)}}
+@keyframes wave{to{transform:translateX(12%) skewX(-8deg)}}
+@keyframes fogm{to{transform:translateX(18%)}}
 </style>
 <header class="sky top" id="hd">
   <div class="fx" id="hfx"></div>
-  <div class="sun"></div>
-  <svg class="cl" width="120" height="50" viewBox="0 0 120 50" style="right:6px;top:10px" aria-hidden="true"><path d="M20 46a18 18 0 0 1 4-35 24 24 0 0 1 44-4 20 20 0 0 1 32 14 13 13 0 0 1 0 25z"/></svg>
-  <svg class="cl" width="80" height="34" viewBox="0 0 120 50" style="right:118px;top:36px;opacity:.8" aria-hidden="true"><path d="M20 46a18 18 0 0 1 4-35 24 24 0 0 1 44-4 20 20 0 0 1 32 14 13 13 0 0 1 0 25z"/></svg>
   <div class="wrap">
     <p class="wl" id="wl"></p>
     <div class="qt"><p id="qt"></p><button class="ib" id="qnext" aria-label="다른 문장 보기"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
@@ -203,11 +222,53 @@ const monday = d => { const x = new Date(d); x.setDate(x.getDate() - (x.getDay()
 const WK = ymd(monday(today)), DOW = (today.getDay() + 6) % 7;
 
 const mo = today.getMonth() + 1;
-const pool = (mo === 12 || mo <= 2) ? ['sun', 'cloud', 'snow', 'snow', 'rain'] : (mo >= 6 && mo <= 8) ? ['sun', 'sun', 'cloud', 'rain', 'rain'] : ['sun', 'sun', 'cloud', 'rain'];
-const W = pool[Math.floor(Math.random() * pool.length)];
-const WL = {sun: '맑은 날', cloud: '흐린 날', rain: '비 오는 날', snow: '눈 오는 날'}[W];
-const WI = {sun: '☀', cloud: '☁', rain: '☂', snow: '❄'}[W];
-const fx = n => Array.from({length: n}, () => `<i style="left:${(Math.random() * 105).toFixed(1)}%;animation-delay:-${(Math.random() * 6).toFixed(2)}s;animation-duration:${W === 'snow' ? (4 + Math.random() * 4).toFixed(1) : (0.6 + Math.random() * 0.5).toFixed(2)}s"></i>`).join('');
+const season = (mo === 12 || mo <= 2) ? 'winter' : mo <= 5 ? 'spring' : mo <= 8 ? 'summer' : 'autumn';
+const todOf = h => h >= 5 && h < 7 ? 'dawn' : h >= 7 && h < 17 ? 'day' : h >= 17 && h < 19 ? 'dusk' : 'night';
+const QS = new URLSearchParams(location.search);
+let T = ['dawn', 'day', 'dusk', 'night'].includes(QS.get('t')) ? QS.get('t') : todOf(new Date().getHours());
+const POOLS = {
+  winter: {day: ['sun', 'sun', 'cloud', 'snow', 'bigsnow', 'fog'], night: ['starry', 'meteor', 'snow', 'bigsnow', 'aurora', 'cloud']},
+  spring: {day: ['sun', 'petals', 'petals', 'breeze', 'rainbow', 'drizzle', 'rain', 'cloud'], night: ['starry', 'meteor', 'petals', 'drizzle']},
+  summer: {day: ['sun', 'sun', 'breeze', 'rainbow', 'rain', 'cloud'], night: ['fireflies', 'fireflies', 'starry', 'meteor', 'rain']},
+  autumn: {day: ['sun', 'leaves', 'leaves', 'cloud', 'drizzle', 'fog', 'rainbow'], night: ['starry', 'meteor', 'leaves', 'fog']}
+};
+const pickW = () => { const p = POOLS[season][T === 'night' ? 'night' : 'day']; return p[Math.floor(Math.random() * p.length)]; };
+let W = pickW();
+if (QS.get('w')) W = QS.get('w');
+if (!({sun:1,cloud:1,rain:1,drizzle:1,snow:1,bigsnow:1,fog:1,rainbow:1,petals:1,leaves:1,breeze:1,fireflies:1,starry:1,meteor:1,aurora:1})[W]) W = pickW();
+const WN = {sun: '맑음', cloud: '구름 많음', rain: '비', drizzle: '보슬비', snow: '눈', bigsnow: '함박눈', fog: '안개', rainbow: '비 갠 뒤 무지개', petals: '꽃잎 날리는 바람', leaves: '낙엽 지는 바람', breeze: '민들레 씨 날리는 산들바람', fireflies: '반딧불이', starry: '별이 쏟아지는 밤', meteor: '별똥별', aurora: '오로라'};
+const WI = {sun: '☀', cloud: '☁', rain: '☂', drizzle: '☂', snow: '❄', bigsnow: '❄', fog: '≋', rainbow: '☀', petals: '✿', leaves: '✿', breeze: '✿', fireflies: '✦', starry: '✦', meteor: '✦', aurora: '✦'};
+const TN = () => { const h = new Date().getHours(); return T === 'dawn' ? '새벽' : T === 'dusk' ? '노을 지는 저녁' : T === 'night' ? '밤' : h < 11 ? '아침' : '낮'; };
+const HZ = {cloud: .35, rain: .45, drizzle: .3, fog: .35, snow: .25, bigsnow: .3};
+const r = (a, b) => (a + Math.random() * (b - a)).toFixed(1);
+const parts = (cls, n, f) => Array.from({length: n}, () => `<i class="${cls}" style="${f()}"></i>`).join('');
+const fall = (lo, hi) => () => `left:${r(-5, 105)}%;animation-delay:-${r(0, 9)}s;animation-duration:${r(lo, hi)}s`;
+const CLOUD = (x, y, w, o) => `<svg class="cl" width="${w}" height="${w * .42}" viewBox="0 0 120 50" style="right:${x}px;top:${y}px;opacity:${o}" aria-hidden="true"><path d="M20 46a18 18 0 0 1 4-35 24 24 0 0 1 44-4 20 20 0 0 1 32 14 13 13 0 0 1 0 25z"/></svg>`;
+const LEAFC = ['#e8742c', '#d94a2b', '#f0a531', '#b8562a'];
+const deco = small => {
+  const k = small ? .55 : 1, n = x => Math.max(3, Math.round(x * k));
+  let h = '';
+  const clear = ['sun', 'rainbow', 'petals', 'leaves', 'breeze', 'starry', 'meteor', 'aurora', 'fireflies'].includes(W);
+  if (T === 'night' || W === 'starry' || W === 'meteor' || W === 'aurora') { if (T === 'night' && clear) h += parts('p-star', n(46), () => `left:${r(0, 100)}%;top:${r(0, 70)}%;animation-delay:-${r(0, 3)}s`); }
+  if (T === 'night') h += '<div class="moon"></div>';
+  else if (clear || W === 'fog') { const pos = T === 'dawn' ? `left:24px;top:${small ? 60 : 70}px` : T === 'dusk' ? `right:28px;top:${small ? 64 : 76}px` : 'right:18px;top:14px'; h += `<div class="sun" style="${pos}"></div>`; }
+  if (W === 'rainbow') h += '<div class="rainbow"></div>';
+  if (W === 'aurora') h += '<div class="aurora"></div>';
+  if (['cloud', 'rain', 'drizzle', 'snow', 'bigsnow', 'rainbow'].includes(W)) h += CLOUD(6, 10, small ? 90 : 120, .95) + CLOUD(small ? 90 : 118, 36, small ? 60 : 80, .8) + (W === 'cloud' ? CLOUD(small ? 170 : 220, 18, small ? 70 : 100, .7) : '');
+  if (W === 'breeze' || W === 'petals' || W === 'leaves') h += CLOUD(small ? 150 : 200, 18, small ? 54 : 70, .75);
+  h += `<div class="haze" style="--hz:${HZ[W] || 0}"></div>`;
+  if (W === 'fog') h += [20, 45, 70].map((y, i) => `<div class="fog" style="top:${y}%;animation-delay:-${i * 5}s"></div>`).join('');
+  if (W === 'rain') h += parts('p-rain', n(40), fall(.6, 1.1));
+  if (W === 'drizzle') h += parts('p-drizzle', n(26), fall(1.3, 2));
+  if (W === 'snow') h += parts('p-snow', n(26), fall(4, 8));
+  if (W === 'bigsnow') h += parts('p-bigsnow', n(30), fall(6, 11));
+  if (W === 'petals') h += parts('p-petal', n(18), fall(6, 11));
+  if (W === 'leaves') h += parts('p-leaf', n(14), () => fall(6, 10)() + `;background:${LEAFC[Math.floor(Math.random() * 4)]}`);
+  if (W === 'breeze') h += parts('p-seed', n(12), () => `left:${r(-20, 80)}%;animation-delay:-${r(0, 12)}s;animation-duration:${r(10, 16)}s`);
+  if (W === 'fireflies') h += parts('p-fly', n(16), () => `left:${r(5, 95)}%;top:${r(30, 90)}%;animation-delay:-${r(0, 7)}s,-${r(0, 2)}s`);
+  if (W === 'meteor') h += parts('p-meteor', small ? 1 : 2, () => `left:${r(40, 95)}%;top:${r(2, 30)}%;animation-delay:-${r(0, 7)}s`);
+  return `<div class="fx">${h}</div>`;
+};
 
 const step = (g, j) => { const e = S.edits[`${g.id}-${j}`] || {}, s = g.steps[j]; return {t: e.t ?? s[0], m: e.m ?? s[1], tip: s[2]}; };
 const done = (g, j) => !!S.checks[`${g.id}-${j}`];
@@ -302,9 +363,11 @@ let editing = null, editTitle = false, twoOff = 0, fresh = null, bloomed = null;
 const gname = g => g.name;
 const title = () => S.title ?? D.garden;
 
+let hdKey = '';
 const renderTop = () => {
-  $('hd').className = `sky top w-${W}`;
-  $('wl').textContent = `${WI} 오늘은 ${WL}`;
+  $('hd').className = `sky top t-${T}`;
+  if (hdKey !== T + W) { hdKey = T + W; $('hfx').innerHTML = deco(false).slice(16, -6); }
+  $('wl').textContent = `${WI[W]} ${TN()} · ${WN[W]}`;
   $('tt').innerHTML = editTitle
     ? `<input class="ti" id="tin" value="${esc(title())}" aria-label="정원 이름" maxlength="40" enterkeyhint="done"><button class="ib ok" id="tok" aria-label="정원 이름 저장"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button>`
     : `<h1>${esc(title())}</h1><button class="ib" id="tbtn" aria-label="정원 이름 고치기"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>`;
@@ -356,8 +419,8 @@ const goalHTML = g => {
     <button class="btn eb" data-edit>단계 · 횟수 고치기</button>`;
   }
   return `<section class="goal" id="g-${g.id}" data-g="${g.id}" style="--c:${g.color}">
-    <div class="sky pot w-${W}">
-      <div class="fx">${fx(W === 'snow' ? 14 : 22)}</div>
+    <div class="sky pot t-${T}">
+      ${deco(true)}
       <div class="ptag">${tag}</div>
       <div class="plant">${plant(g.plant, n, wl, sunny, fresh === g.id)}<div class="can">${CAN}</div></div>
       ${wl ? `<p class="thirst">${wl === 2 ? '많이 목말라 보여요. 지난 단계 하나만 끝내도 다시 살아나요.' : '잎이 조금 처졌어요. 한 단계만 해도 싱싱해져요.'}</p>` : ''}
@@ -460,7 +523,7 @@ const showQ = () => {
 };
 $('qnext').addEventListener('click', () => { qOff++; showQ(); });
 showQ();
-$('hfx').innerHTML = fx(W === 'snow' ? 26 : 40);
+if (!QS.get('t')) setInterval(() => { const t = todOf(new Date().getHours()); if (t !== T) { const wasNight = T === 'night'; T = t; if (wasNight !== (T === 'night')) W = pickW(); render(); } }, 60000);
 render();
 }
 </script>
